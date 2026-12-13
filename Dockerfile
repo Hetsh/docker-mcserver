@@ -1,5 +1,5 @@
-FROM hetsh/alpine:20260805-14
-ARG LAST_UPGRADE="2026-11-29T09:22:55+01:00"
+FROM hetsh/alpine:20261128-1
+ARG LAST_UPGRADE="2026-12-13T15:27:38+01:00"
 RUN apk upgrade --no-cache && \
 	apk add --no-cache \
 		openjdk21-jre-headless=21.0.13.1_p2-r0
@@ -16,7 +16,7 @@ RUN adduser \
 		"$APP_USER"
 
 # Server binary
-ARG BIN_URL="https://piston-data.mojang.com/v1/objects/33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c/server.jar"
+ARG BIN_URL="https://piston-data.mojang.com/v1/objects/61082a6d523bb729ae1e775a0c3c74bdee576c27/server.jar"
 ENV APP_BIN="/opt/server.jar"
 RUN wget --quiet --output-document "$APP_BIN" "$BIN_URL"
 
